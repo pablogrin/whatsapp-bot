@@ -1,0 +1,9 @@
+services:
+  whatsapp-bot:
+    build:
+      context: .
+      dockerfile: bot.dockerfile
+    restart: unless-stopped
+    volumes:
+      - ./auth:/app/auth
+      - ./rules.yaml:/app/rules.yaml

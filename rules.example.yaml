@@ -1,0 +1,9 @@
+rules:
+  - name: "Forward urgents from group to individual"
+    priority: 1
+    when:
+      - channel: "(GROUP_ID)@g.us"
+      - text: ("urgent" OR "important") AND NOT ("spam")
+    actions:
+      - forward:
+        - "(INDIVIDUAL_ID))@s.whatsapp.net"
